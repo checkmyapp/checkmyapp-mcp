@@ -78,6 +78,8 @@ Or install the plugin instead of adding the server manually:
 /plugin install checkmyapp@checkmyapp-plugins
 ```
 
+The plugin also brings two skills: `app-review` (check a deploy as a visitor would before you call it done) and `product-research` (what the app's screens show it can do, beside what its listing claims). Already installed? `claude plugin update checkmyapp@checkmyapp-plugins` adds them; other agents can copy them from [`skills/`](skills/).
+
 ### Cursor
 
 Merge this entry into your user MCP configuration (`~/.cursor/mcp.json`):

@@ -1,6 +1,6 @@
 {
   "name": "checkmyapp",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Your agent says “done”. CheckMyApp uses your live app as a real user and tells it what broke.",
   "author": {
     "name": "CheckMyApp",
