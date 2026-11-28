@@ -129,6 +129,14 @@ After you sign in, ask your agent in plain words:
 
 Use apps you own or have permission to check. Starting a check consumes your team's balance; reading results does not start a check.
 
+## Skills
+
+`app-review` and `product-research` tell your agent how to check a deploy before calling it done, and how to answer «can my app do X» from what a check saw on its screens. Any client gets them:
+
+- **As MCP prompts** from the server: `/mcp__checkmyapp__app-review` and `/mcp__checkmyapp__product-research` in Claude Code, `/mcp:checkmyapp:app-review` in Cline.
+- **At an address**, for a client that lists no prompts (Codex CLI, for one): https://checkmyapp.dev/skills/app-review/SKILL.md and https://checkmyapp.dev/skills/product-research/SKILL.md.
+- **In the Claude Code plugin**, as skills the agent picks up by itself: [`skills/`](skills/) holds the same text, and a daily workflow keeps it equal to what the site serves.
+
 ## Support and license
 
 Contact [hello@checkmyapp.dev](mailto:hello@checkmyapp.dev).

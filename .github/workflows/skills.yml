@@ -1,0 +1,73 @@
+# skills/ is the text https://checkmyapp.dev serves: the same skills its MCP
+# server returns as prompts, at /skills/<name>/SKILL.md. A change to skills/
+# that makes them differ fails here. Once a day, and on demand, a difference
+# becomes a pull request that brings skills/ to what is served, with a patch
+# version bump; nothing is merged without a person.
+name: Skills
+
+on:
+  pull_request:
+    paths: ["skills/**", ".github/**"]
+  push:
+    branches: [catalog]
+    paths: ["skills/**", ".github/**"]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: skills/ is what checkmyapp.dev serves
+        run: node .github/scripts/skills.mjs check
+
+  sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: sync
+        name: Bring skills/ to what checkmyapp.dev serves
+        run: node .github/scripts/skills.mjs sync
+      - if: steps.sync.outputs.changed == 'true'
+        name: Propose it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.sync.outputs.version }}
+          DIFFERENCES: ${{ steps.sync.outputs.differences }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync-skills
+          git add -A skills .claude-plugin .cursor-plugin
+          git commit -m "Skills as checkmyapp.dev serves them; plugin $VERSION"
+          git push --force origin sync-skills
+          TITLE="Skills as checkmyapp.dev serves them; plugin $VERSION"
+          BODY=$(printf 'checkmyapp.dev serves other skills than skills/ holds:\n\n%s\n\nThis brings skills/ to them and bumps the plugin to %s, so an installed plugin picks them up with `claude plugin update checkmyapp@checkmyapp-plugins`.\n' "$DIFFERENCES" "$VERSION")
+          if [ "$(gh pr list --head sync-skills --state open --json number -q length)" != "0" ]; then
+            gh pr edit sync-skills --title "$TITLE" --body "$BODY"
+          elif ! gh pr create --base catalog --head sync-skills --title "$TITLE" --body "$BODY"; then
+            # The organization may not let Actions open pull requests: say so
+            # in an issue, with the branch ready to open one from.
+            ISSUE="skills/ differs from what checkmyapp.dev serves"
+            LINK="https://github.com/${GITHUB_REPOSITORY}/compare/catalog...sync-skills?expand=1"
+            NOTE=$(printf '%s\n\nThe branch sync-skills holds the served text: %s\n' "$BODY" "$LINK")
+            OPEN=$(gh issue list --state open --search "in:title \"$ISSUE\"" --json number -q '.[0].number')
+            if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body "$NOTE"; else gh issue create --title "$ISSUE" --body "$NOTE"; fi
+          fi
