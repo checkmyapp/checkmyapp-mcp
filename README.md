@@ -96,6 +96,14 @@ Merge this entry into your user MCP configuration (`~/.cursor/mcp.json`):
 
 Use Cursor's MCP authentication flow to sign in. This repository also includes a Cursor plugin manifest and root `mcp.json` for plugin installation.
 
+### Codex
+
+```sh
+codex mcp add checkmyapp --url https://checkmyapp.dev/mcp
+```
+
+The command opens your browser once to sign in; there is no separate login step.
+
 ### Cline
 
 Merge this entry into `cline_mcp_settings.json` (open it from Cline's MCP Servers panel; the Cline CLI keeps it in `~/.cline/data/settings/`):
@@ -120,7 +128,19 @@ Add `https://checkmyapp.dev/mcp` as a remote Streamable HTTP server and complete
 
 ## Usage
 
-After you sign in, ask your agent in plain words:
+### Your first check
+
+After you sign in, ask your agent:
+
+```text
+Check https://your-app.example with CheckMyApp.
+```
+
+The agent adds your app and starts a check. A whole check takes about 20–40 minutes, and your agent can wait for it and read you the findings. Here is what a finished check looks like: https://checkmyapp.dev/example
+
+### Then
+
+Ask your agent in plain words:
 
 - “Set up CheckMyApp for this app.”
 - “Did CheckMyApp find anything on my last deploy?”
