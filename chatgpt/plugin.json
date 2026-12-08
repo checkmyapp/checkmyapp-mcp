@@ -39,31 +39,31 @@
             {
               "description": "Overview of the user's apps and their latest results",
               "prompt": "How are my apps doing in CheckMyApp?",
-              "tools_triggered": ["latest_results"],
+              "tools_triggered": "latest_results",
               "expected_behavior": "Lists both apps of the account (checkmyapp-launch-stand and checkmyapp-magic-fixture) with each one's latest verdict — the launch stand needs attention, the magic fixture is all good — and says which findings are new since the check before."
             },
             {
               "description": "Read the findings of the latest check of one app",
               "prompt": "What did the last check of the launch stand find? Show me the evidence.",
-              "tools_triggered": ["get_review"],
+              "tools_triggered": "get_review",
               "expected_behavior": "Gives the findings of the launch stand's latest finished check, each with its severity, where it happens, what was tried and what happened, and links to the screenshots of the steps that saw it."
             },
             {
               "description": "Add a scenario that every check of the app must walk",
               "prompt": "Add a scenario to the launch stand: a visitor opens the pricing page and sees the plans.",
-              "tools_triggered": ["add_scenario"],
+              "tools_triggered": "add_scenario",
               "expected_behavior": "Adds the scenario to the launch stand app and returns it with its id and what must be seen, saying it is walked from the next check."
             },
             {
               "description": "Start a narrow check and follow it to its verdict",
               "prompt": "Check the launch stand again, only the pricing scenario, and tell me what you find.",
-              "tools_triggered": ["start_check", "wait_for_review"],
+              "tools_triggered": "start_check, wait_for_review",
               "expected_behavior": "Starts a check of the launch stand that walks only the pricing scenario, says roughly how long it takes and what it costs from the balance, then returns its verdict and findings when it finishes (a check takes several minutes; calling wait_for_review again continues waiting)."
             },
             {
               "description": "Record a decision about a finding",
               "prompt": "Mark the first finding of the launch stand's last check as not a bug.",
-              "tools_triggered": ["latest_results", "mark_finding"],
+              "tools_triggered": "latest_results, mark_finding",
               "expected_behavior": "Finds the launch stand's latest check, marks its finding #1 as false_positive and confirms the mark; nothing else changes."
             }
           ],

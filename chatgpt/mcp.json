@@ -10,7 +10,7 @@
             "authorizationUrl": "https://checkmyapp.dev/connect",
             "tokenUrl": "https://checkmyapp.dev/oauth/token",
             "registrationUrl": "https://checkmyapp.dev/oauth/register",
-            "client": { "mode": "dcr", "tokenEndpointAuthMethod": "none" }
+            "client": { "mode": "dcr" }
           }
         }
       }
