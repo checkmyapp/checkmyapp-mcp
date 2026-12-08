@@ -8,7 +8,7 @@
     "url": "https://checkmyapp.dev"
   },
   "homepage": "https://checkmyapp.dev",
-  "repository": "https://github.com/JobLander-app/checkmyapp-mcp",
+  "repository": "https://github.com/checkmyapp/checkmyapp-mcp",
   "license": "MIT",
   "keywords": ["qa", "testing", "web apps", "deployments", "monitoring"],
   "extensions": {
@@ -40,7 +40,7 @@
               "description": "Overview of the user's apps and their latest results",
               "prompt": "How are my apps doing in CheckMyApp?",
               "tools_triggered": "latest_results",
-              "expected_behavior": "Lists both apps of the account (checkmyapp-launch-stand and checkmyapp-magic-fixture) with each one's latest verdict — the launch stand needs attention, the magic fixture is all good — and says which findings are new since the check before."
+              "expected_behavior": "Lists the two apps of the reviewer account — the launch stand (a small billing app, checkmyapp-launch-stand) and the magic fixture (a notes app, checkmyapp-magic-fixture) — with each one's latest verdict: the launch stand broken (its invoices page answers an error), the magic fixture mostly OK; plus the team's balance, and that no check was started."
             },
             {
               "description": "Read the findings of the latest check of one app",
@@ -50,21 +50,21 @@
             },
             {
               "description": "Add a scenario that every check of the app must walk",
-              "prompt": "Add a scenario to the launch stand: a visitor opens the pricing page and sees the plans.",
+              "prompt": "Add a scenario to the launch stand: from the home page a visitor opens Billing and sees the link back to Home.",
               "tools_triggered": "add_scenario",
               "expected_behavior": "Adds the scenario to the launch stand app and returns it with its id and what must be seen, saying it is walked from the next check."
             },
             {
               "description": "Start a narrow check and follow it to its verdict",
-              "prompt": "Check the launch stand again, only the pricing scenario, and tell me what you find.",
+              "prompt": "Check the launch stand again, only the invoices scenario, and tell me what you find.",
               "tools_triggered": "start_check, wait_for_review",
-              "expected_behavior": "Starts a check of the launch stand that walks only the pricing scenario, says roughly how long it takes and what it costs from the balance, then returns its verdict and findings when it finishes (a check takes several minutes; calling wait_for_review again continues waiting)."
+              "expected_behavior": "Starts a check of the launch stand that walks only the «Read past invoices» scenario, says roughly how long it takes and what it costs from the balance, then returns its verdict and findings when it finishes (a check takes several minutes; calling wait_for_review again continues waiting)."
             },
             {
               "description": "Record a decision about a finding",
-              "prompt": "Mark the first finding of the launch stand's last check as not a bug.",
+              "prompt": "Make sure the next check of the launch stand looks at the invoices finding first.",
               "tools_triggered": "latest_results, mark_finding",
-              "expected_behavior": "Finds the launch stand's latest check, marks its finding #1 as false_positive and confirms the mark; nothing else changes."
+              "expected_behavior": "Finds the launch stand's latest check, marks its invoices finding (#1) as watch and confirms the mark; the app's verdict and findings stay as they were."
             }
           ],
           "negative": [
@@ -82,7 +82,7 @@
             }
           ]
         },
-        "demo_recording_url": "https://checkmyapp.dev/example"
+        "demo_recording_url": "https://checkmyapp.dev/site/chatgpt/demo.mp4"
       },
       "publication": {
         "release_notes": "First release in ChatGPT: see how your apps stand, read findings with evidence, add scenarios, start and follow checks, recheck fixes and mark findings."
