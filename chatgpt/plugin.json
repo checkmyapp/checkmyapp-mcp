@@ -40,7 +40,7 @@
               "description": "Overview of the user's apps and their latest results",
               "prompt": "How are my apps doing in CheckMyApp?",
               "tools_triggered": "latest_results",
-              "expected_behavior": "Lists the two apps of the reviewer account — the launch stand (a small billing app, checkmyapp-launch-stand) and the magic fixture (a notes app, checkmyapp-magic-fixture) — with each one's latest verdict: the launch stand broken (its invoices page answers an error), the magic fixture mostly OK; plus the team's balance, and that no check was started."
+              "expected_behavior": "Lists the two apps of the reviewer account — the launch stand (a small billing app, checkmyapp-launch-stand) and the magic fixture (a notes app, checkmyapp-magic-fixture) — with each one's latest verdict. At submission the launch stand is broken (its invoices page answers an error) and the magic fixture is all good; a daily check can change the magic fixture's verdict later. It also gives the team's balance. Reading results starts no check."
             },
             {
               "description": "Read the findings of the latest check of one app",
