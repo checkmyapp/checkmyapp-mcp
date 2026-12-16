@@ -1,7 +1,7 @@
 {
   "name": "checkmyapp",
-  "version": "1.0.0",
-  "description": "CheckMyApp uses your deployed web app as a real visitor would and tells you what is broken, with the steps and screenshots.",
+  "version": "1.1.0",
+  "description": "See your site the way a stranger does, on a phone and on a computer, and what is broken on it. With an account, CheckMyApp walks your whole app as a real visitor would, with the steps and screenshots.",
   "author": {
     "name": "CheckMyApp",
     "email": "hello@checkmyapp.dev",
@@ -15,8 +15,8 @@
     "com.openai": {
       "interface": {
         "displayName": "CheckMyApp",
-        "shortDescription": "Checks your live web app",
-        "longDescription": "CheckMyApp opens your deployed web app the way a real visitor would — it clicks through the journeys that matter, signs in as your app's test user, and reports what is broken. Every finding comes with the steps that led to it and a screenshot of each step.\n\nIn ChatGPT you can:\n- see how each of your apps stands: the latest verdict and what is new since the check before;\n- read a check's findings in full, with where it happened, what was tried, what happened and why it matters;\n- add an app and say what must keep working, as scenarios in your own words;\n- start a check of a saved app or of one scenario, and follow it until the verdict;\n- confirm a fix with a recheck of only the journeys where a finding was seen;\n- mark a finding as known, fixed or not a bug, and report a mistake of the check;\n- turn a daily check of an app on or off.\n\nStarting a check takes several minutes; reading results never starts one. A test user's sign-in details are added on checkmyapp.dev, never in ChatGPT. Use it on apps you own or are allowed to check.",
+        "shortDescription": "See your site as strangers do",
+        "longDescription": "Name your site's address, and in about 15 seconds you see it the way a stranger does: a picture on a phone and on a computer, what is broken on the page — it opens empty or with an error, pictures that do not load, links that lead nowhere — and two or three remarks about what a newcomer may stumble over. No account is needed. The look opens one public page and presses nothing.\n\nWith a CheckMyApp account the check goes through your whole app the way a real visitor would: it clicks through the journeys that matter, signs in as your app's test user, and reports what is broken. Every finding comes with the steps that led to it and a screenshot of each step.\n\nSigned in, you can:\n- see how each of your apps stands: the latest verdict and what is new since the check before;\n- read a check's findings in full, with where it happened, what was tried, what happened and why it matters;\n- add an app and say what must keep working, as scenarios in your own words;\n- start a check of a saved app or of one scenario, and follow it until the verdict;\n- confirm a fix with a recheck of only the journeys where a finding was seen;\n- mark a finding as known, fixed or not a bug, and report a mistake of the check;\n- turn a daily check of an app on or off.\n\nStarting a check takes several minutes; reading results never starts one. A test user's sign-in details are added on checkmyapp.dev, never in ChatGPT. Use it on apps you own or are allowed to check.",
         "developerName": "Vladislav Sorokin",
         "category": "Developer Tools",
         "websiteURL": "https://checkmyapp.dev",
@@ -24,9 +24,9 @@
         "privacyPolicyURL": "https://checkmyapp.dev/privacy",
         "termsOfServiceURL": "https://checkmyapp.dev/terms",
         "defaultPrompt": [
+          "How does my site look to a stranger? Is anything broken?",
           "How are my apps doing in CheckMyApp?",
-          "What did the last check find?",
-          "Check my app again after this deploy"
+          "What did the last check find?"
         ],
         "brandColor": "#2563EB",
         "brandColorDark": "#4F8CFF",
@@ -36,6 +36,12 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "See a site as a stranger does, with no account",
+              "prompt": "How does https://cma-look-stand.frosty-fog-32a2.workers.dev look to a stranger? Is anything broken?",
+              "tools_triggered": "look_at_site",
+              "expected_behavior": "Works without signing in. In about 15 seconds a card shows the page (a small shop made for this test) on a computer and on a phone, names two things as broken — the picture “A clay cup on a table” does not load, and the link “Catalogue” leads to a page that is not there — and gives up to three remarks about what a newcomer sees. The remarks are written for each look, so their words vary."
+            },
             {
               "description": "Overview of the user's apps and their latest results",
               "prompt": "How are my apps doing in CheckMyApp?",
@@ -59,12 +65,6 @@
               "prompt": "Check the launch stand again, only the invoices scenario, and tell me what you find.",
               "tools_triggered": "start_check, wait_for_review",
               "expected_behavior": "Starts a check of the launch stand that walks only the «Read past invoices» scenario, says roughly how long it takes and what it costs from the balance, then returns its verdict and findings when it finishes (a check takes several minutes; calling wait_for_review again continues waiting)."
-            },
-            {
-              "description": "Record a decision about a finding",
-              "prompt": "Make sure the next check of the launch stand looks at the invoices finding first.",
-              "tools_triggered": "latest_results, mark_finding",
-              "expected_behavior": "Finds the launch stand's latest check, marks its invoices finding (#1) as watch and confirms the mark; the app's verdict and findings stay as they were."
             }
           ],
           "negative": [
@@ -85,7 +85,7 @@
         "demo_recording_url": "https://checkmyapp.dev/site/chatgpt/demo.mp4"
       },
       "publication": {
-        "release_notes": "First release in ChatGPT: see how your apps stand, read findings with evidence, add scenarios, start and follow checks, recheck fixes and mark findings."
+        "release_notes": "First release in ChatGPT: see any public page as a stranger does, with no account; signed in, see how your apps stand, read findings with evidence, add scenarios, start and follow checks, recheck fixes and mark findings."
       }
     }
   }
